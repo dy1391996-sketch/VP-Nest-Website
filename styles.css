@@ -142,3 +142,47 @@
 #property-dealing p:not(.eyebrow) { color: #dee7e4; max-width: 58ch; }
 #property-dealing .btn { margin-top: .75rem; background: #f1dfbd; color: #182c32; }
 #property-dealing .btn:hover { background: #fff4db; }
+
+/* Daylight palette shared by stay pages and property enquiries. */
+:root {
+  --ink: #283a34;
+  --text: #34453e;
+  --muted: #54635b;
+  --ivory: #faf5eb;
+  --green: #31694f;
+  --line: #deded1;
+}
+.site-header, .mobile-bar {
+  background: #fffdf7;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 2px 12px rgba(65, 73, 56, .06);
+}
+.nav-links, .nav-links a { color: var(--ink); }
+.nav-links a:hover, .nav-links a:focus-visible { color: #815626; }
+.nav-toggle span { background: var(--ink); }
+.nav-cta, .mobile-bar.boutique-mobile a { background: #eee3ca; color: var(--ink); }
+.boutique-hero { background: linear-gradient(115deg, #fffdfa, #f7ecd9); }
+.boutique-hero .boutique-media { box-shadow: 0 12px 34px rgba(102, 83, 52, .10); }
+.section-dark, .page-hero, .gallery-hero, .cta, #property-dealing {
+  background: linear-gradient(115deg, #edf3e8, #faf7ea);
+  color: var(--text);
+}
+.section-dark h2, .section-dark h3, .page-hero h1, .cta h2,
+#property-title, .footer h3 { color: var(--ink); }
+.section-dark .section-heading p, #property-dealing p:not(.eyebrow) { color: var(--muted); }
+.eyebrow, .kicker, #property-dealing .eyebrow { color: #785b32; }
+.btn-dark, .boutique-hero .boutique-booking, #property-dealing .btn {
+  background: #dce9d8;
+  color: #253e30;
+  border-color: #becfba;
+}
+.btn-dark:hover, .boutique-hero .boutique-booking:hover, #property-dealing .btn:hover {
+  background: #cbdcc6;
+}
+.page-hero .btn-outline { color: var(--ink); border-color: #708675; }
+.footer { background: #f6f0e4; color: #45564d; }
+.footer-bottom { border-color: #d7cfbf; }
+@media (max-width: 900px) {
+  .nav-links { background: #fffdf7; }
+}
