@@ -33,6 +33,26 @@
   $$('[data-email]').forEach((el) => { el.textContent = c.email; el.href = `mailto:${c.email}`; });
   $$('[data-whatsapp]').forEach((el) => { el.href = waUrl(el.dataset.message || defaultMessage(el.dataset.stayType)); el.target = "_blank"; el.rel = "noopener"; });
 
+  // Property enquiries use the office line, independently of studio bookings.
+  const propertyDetails = {
+    buy: ['Hi VP Nest, I’m looking to buy a property.', 'Preferred area: ', 'Property type: ', 'Budget: '],
+    sell: ['Hi VP Nest, I’d like to sell a property.', 'Property area: ', 'Property type and size: ', 'Expected price: '],
+    rent: ['Hi VP Nest, I’m looking to rent a property.', 'Preferred area: ', 'Property type: ', 'Monthly budget: ', 'Move-in date: ']
+  };
+  $$('[data-property-enquiry]').forEach((el) => {
+    const type = el.dataset.propertyEnquiry;
+    if (!Object.hasOwn(propertyDetails, type)) return;
+    const enquirySource = source().trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 40) || 'Website';
+    const enquiryReference = ref().replace('VPN-', 'VP-' + type.toUpperCase() + '-');
+    const message = [...propertyDetails[type], 'Market: Greater Noida West',
+      'Enquiry type: ' + type.toUpperCase(), 'Source: ' + enquirySource, 'Ref: ' + enquiryReference].join('\n');
+    el.href = 'https://wa.me/' + c.officialPhone + '?text=' + encodeURIComponent(message);
+    el.addEventListener('click', () => track('property_' + type + '_click', {
+      service: 'property_dealing', property_type: type, enquiry_source: enquirySource,
+      enquiry_reference: enquiryReference, cta_location: 'homepage_property_dealing'
+    }));
+  });
+
   const navToggle = $('.nav-toggle');
   navToggle?.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
@@ -109,7 +129,8 @@
       'Please share current studio photos and the final price.',
       `Source: ${source()} · Ref: ${enquiryReference}`
     ].join('\n');
-    const url = waUrl(message);
+    const phone = e.submitter?.value === 'office' ? c.officialPhone : c.phone;
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     const result = $('#assistantResult');
     const fallback = document.createElement('a');
     fallback.href = url;
