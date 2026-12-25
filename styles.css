@@ -186,3 +186,13 @@
 @media (max-width: 900px) {
   .nav-links { background: #fffdf7; }
 }
+
+/* Mobile menu: solid panel so links never overlap hero text (fix 2026-12-25) */
+@media (max-width: 900px) {
+  .nav-links {
+    background: #fffdf7;
+    box-shadow: 0 24px 48px rgba(40, 58, 52, .18);
+    z-index: 60;
+    overflow-y: auto;
+  }
+}
